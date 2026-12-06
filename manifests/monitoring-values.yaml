@@ -1,0 +1,16 @@
+grafana:
+  admin:
+    existingSecret: grafana-admin
+    userKey: admin-user
+    passwordKey: admin-password
+  service:
+    type: NodePort
+    nodePort: 30080
+prometheus:
+  prometheusSpec:
+    retention: 3d
+# Dessa nås normalt inte i Kind och ger bara falsklarm
+kubeControllerManager: { enabled: false }
+kubeScheduler: { enabled: false }
+kubeEtcd: { enabled: false }
+kubeProxy: { enabled: false }

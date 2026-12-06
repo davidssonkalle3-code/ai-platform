@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dashboard-ai-platform
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  ai-platform.json: |
+    {
+      "title": "AI Platform",
+      "uid": "ai-platform",
+      "refresh": "30s",
+      "time": { "from": "now-30m", "to": "now" },
+      "panels": [
+        {
+          "id": 1, "type": "timeseries", "title": "Minne per namespace",
+          "gridPos": { "x": 0, "y": 0, "w": 24, "h": 9 },
+          "fieldConfig": { "defaults": { "unit": "bytes" } },
+          "targets": [ { "refId": "A", "legendFormat": "{{namespace}}",
+            "expr": "sum by (namespace) (container_memory_working_set_bytes{container!=\"\"})" } ]
+        },
+        {
+          "id": 2, "type": "timeseries", "title": "CPU per namespace (kärnor)",
+          "gridPos": { "x": 0, "y": 9, "w": 24, "h": 9 },
+          "targets": [ { "refId": "A", "legendFormat": "{{namespace}}",
+            "expr": "sum by (namespace) (rate(container_cpu_usage_seconds_total{container!=\"\"}[5m]))" } ]
+        }
+      ]
+    }

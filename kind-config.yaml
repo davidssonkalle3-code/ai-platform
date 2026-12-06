@@ -1,0 +1,26 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: ai-platform
+networking:
+  disableDefaultCNI: true
+  podSubnet: 192.168.0.0/16   # matchar Calicos standard-IPPool
+nodes:
+  - role: control-plane
+    image: &img kindest/node:v1.36.1@sha256:3489c7674813ba5d8b1a9977baea8a6e553784dab7b84759d1014dbd78f7ebd5
+    extraPortMappings:
+      - { containerPort: 30080, hostPort: 30080, listenAddress: "127.0.0.1" }  # Grafana
+      - { containerPort: 30443, hostPort: 30443, listenAddress: "127.0.0.1" }  # Argo CD
+      - { containerPort: 30800, hostPort: 30800, listenAddress: "127.0.0.1" }  # FastAPI
+      - { containerPort: 30900, hostPort: 30900, listenAddress: "127.0.0.1" }  # MinIO API
+      - { containerPort: 30901, hostPort: 30901, listenAddress: "127.0.0.1" }  # MinIO Console
+      - { containerPort: 31434, hostPort: 31434, listenAddress: "127.0.0.1" }  # Ollama
+  - role: worker
+    image: *img
+  - role: worker
+    image: *img
+    labels:
+      dedicated: gpu
+    extraMounts:
+      # Ber NVIDIA Container Toolkit att injicera alla GPU:er i noden
+      - hostPath: /dev/null
+        containerPath: /var/run/nvidia-container-devices/all
