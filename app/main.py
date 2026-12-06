@@ -43,7 +43,7 @@ def datasets(bucket: str = "datasets"):
 
 @app.post("/generate")
 def generate(prompt: str, model: str = "llama3.2:3b"):
-    r = httpx.post(f"{OLLAMA}/api/generate", timeout=120,
+    r = httpx.post(f"{OLLAMA}/api/generate", timeout=300,
                    json={"model": model, "prompt": prompt, "stream": False})
     r.raise_for_status()
     return {"response": r.json()["response"]}
