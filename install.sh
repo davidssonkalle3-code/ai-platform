@@ -10,7 +10,7 @@ for c in docker kind kubectl helm nvidia-ctk openssl; do
 done
 for f in kind-config.yaml bootstrap.sh gpu-node.sh manifests/ai-team-alpha.yaml \
          manifests/minio.yaml manifests/ollama.yaml manifests/monitoring-values.yaml \
-         manifests/dashboard-ai.yaml; do
+         gitops/dashboards/dashboard-ai.yaml; do
   [ -f "$f" ] || { echo "Saknar fil: $f"; exit 1; }
 done
 mem=$(awk '/MemTotal/ {print int($2/1024/1024)}' /proc/meminfo)
@@ -63,7 +63,7 @@ kubectl rollout status deploy/ollama -n ai-inference --timeout=900s
 helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
   --version 94.5.0 -n monitoring -f manifests/monitoring-values.yaml \
   --wait --timeout 15m
-kubectl apply -f manifests/dashboard-ai.yaml
+kubectl apply -f gitops/dashboards/dashboard-ai.yaml
 
 echo
 echo "Klart. Silo: http://localhost:30901  Grafana: http://localhost:30080/d/ai-platform  Ollama: http://localhost:31434"
