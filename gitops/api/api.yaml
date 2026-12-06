@@ -10,7 +10,7 @@ spec:
       nodeSelector: { kubernetes.io/hostname: ai-platform-worker }
       containers:
         - name: api
-          image: ai-platform-api:0.2
+          image: ai-platform-api:0.3
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           env:
@@ -18,7 +18,12 @@ spec:
             - { name: OLLAMA_URL, value: "http://ollama.ai-inference.svc:11434" }
           envFrom: [{ secretRef: { name: s3-credentials } }]
           readinessProbe: { httpGet: { path: /health, port: 8000 } }
-          resources: { limits: { memory: 512Mi } }
+          resources: { limits: { memory: 1Gi } }
+          volumeMounts: [{ name: data, mountPath: /data }]
+      securityContext: { fsGroup: 10001 }
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: dataset-cache }
 ---
 apiVersion: v1
 kind: Service

@@ -1,5 +1,5 @@
 FROM python:3.12-slim
-RUN pip install --no-cache-dir fastapi "uvicorn[standard]" boto3 httpx
+RUN pip install --no-cache-dir fastapi "uvicorn[standard]" boto3 httpx pypdf numpy
 WORKDIR /app
 COPY main.py pipeline.py .
 USER 10001
