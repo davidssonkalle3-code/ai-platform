@@ -10,7 +10,7 @@ spec:
       nodeSelector: { kubernetes.io/hostname: ai-platform-worker }
       containers:
         - name: api
-          image: ai-platform-api:0.1
+          image: ai-platform-api:0.2
           imagePullPolicy: IfNotPresent
           ports: [{ containerPort: 8000 }]
           env:

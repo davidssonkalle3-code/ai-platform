@@ -8,7 +8,7 @@ spec:
       restartPolicy: Never
       containers:
         - name: pipeline
-          image: ai-platform-api:0.1
+          image: ai-platform-api:0.2
           imagePullPolicy: IfNotPresent
           command: ["python", "/app/pipeline.py"]
           env:
