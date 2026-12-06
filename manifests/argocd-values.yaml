@@ -1,0 +1,9 @@
+server:
+  service:
+    type: NodePort
+    nodePortHttp: 30081
+    nodePortHttps: 30443
+dex:
+  enabled: false
+notifications:
+  enabled: false
