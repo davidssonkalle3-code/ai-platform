@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: team-alpha
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:davidssonkalle3-code/ai-platform.git
+    targetRevision: main
+    path: gitops/team-alpha
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ai-team-alpha
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
