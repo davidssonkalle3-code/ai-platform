@@ -9,7 +9,7 @@ for c in docker kind kubectl helm nvidia-ctk openssl; do
   command -v "$c" >/dev/null || { echo "Saknar verktyg: $c"; exit 1; }
 done
 for f in kind-config.yaml bootstrap.sh gpu-node.sh gitops/team-alpha/ai-team-alpha.yaml \
-         manifests/minio.yaml manifests/ollama.yaml manifests/monitoring-values.yaml \
+         manifests/minio.yaml gitops/ollama/ollama.yaml manifests/monitoring-values.yaml \
          gitops/dashboards/dashboard-ai.yaml; do
   [ -f "$f" ] || { echo "Saknar fil: $f"; exit 1; }
 done
@@ -57,7 +57,7 @@ kubectl get secret grafana-admin -n monitoring >/dev/null 2>&1 ||
 # --- Tjänster ---
 kubectl apply -f gitops/team-alpha/ai-team-alpha.yaml
 kubectl apply -f manifests/minio.yaml
-kubectl apply -f manifests/ollama.yaml
+kubectl apply -f gitops/ollama/ollama.yaml
 kubectl rollout status deploy/minio -n ml-storage --timeout=600s
 kubectl rollout status deploy/ollama -n ai-inference --timeout=900s
 helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
