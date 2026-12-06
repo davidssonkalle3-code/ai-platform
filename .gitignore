@@ -3,3 +3,4 @@
 .env
 *secret*
 *:Zone.Identifier
+app/__pycache__/
