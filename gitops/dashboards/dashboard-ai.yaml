@@ -10,7 +10,7 @@ data:
     {
       "title": "AI Platform",
       "uid": "ai-platform",
-      "refresh": "30s",
+      "refresh": "10s",
       "time": { "from": "now-30m", "to": "now" },
       "panels": [
         {
