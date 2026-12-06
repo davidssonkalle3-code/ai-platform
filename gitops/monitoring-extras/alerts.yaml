@@ -1,0 +1,45 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: ai-platform-alerts
+  namespace: monitoring
+  labels: { release: monitoring }
+spec:
+  groups:
+    - name: ai-platform
+      rules:
+        - alert: NodeNotReady
+          expr: 'kube_node_status_condition{condition="Ready",status="true"} == 0'
+          for: 2m
+          labels: { severity: critical }
+          annotations: { summary: "Noden {{ $labels.node }} är NotReady" }
+        - alert: PodCrashLooping
+          expr: 'increase(kube_pod_container_status_restarts_total[15m]) > 3'
+          for: 5m
+          labels: { severity: warning }
+          annotations: { summary: "{{ $labels.namespace }}/{{ $labels.pod }} startar om upprepade gånger" }
+        - alert: PodStuck
+          expr: 'sum by (namespace, pod) (kube_pod_status_phase{phase=~"Pending|Unknown|Failed"}) > 0'
+          for: 15m
+          labels: { severity: warning }
+          annotations: { summary: "{{ $labels.namespace }}/{{ $labels.pod }} har fastnat" }
+        - alert: WSLMemoryLow
+          expr: 'min(node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) < 0.10'
+          for: 5m
+          labels: { severity: warning }
+          annotations: { summary: "Under 10 % ledigt minne i WSL2" }
+        - alert: GPUExporterDown
+          expr: 'nvidia_smi_up == 0 or absent(nvidia_smi_up)'
+          for: 5m
+          labels: { severity: warning }
+          annotations: { summary: "Inga GPU-mätvärden kommer in" }
+        - alert: GPUTemperatureHigh
+          expr: 'nvidia_gpu_temperature_celsius > 85'
+          for: 5m
+          labels: { severity: warning }
+          annotations: { summary: "GPU:n är över 85 °C" }
+        - alert: GPUMemoryAlmostFull
+          expr: 'nvidia_gpu_memory_used_mib / nvidia_gpu_memory_total_mib > 0.97'
+          for: 10m
+          labels: { severity: info }
+          annotations: { summary: "VRAM är över 97 % använt" }

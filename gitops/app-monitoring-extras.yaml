@@ -1,0 +1,12 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: { name: monitoring-extras, namespace: argocd }
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:davidssonkalle3-code/ai-platform.git
+    targetRevision: main
+    path: gitops/monitoring-extras
+  destination: { server: https://kubernetes.default.svc, namespace: monitoring }
+  syncPolicy:
+    automated: { prune: false, selfHeal: true }

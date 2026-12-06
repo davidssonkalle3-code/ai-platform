@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dashboard-gpu
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  gpu.json: |
+    {
+      "title": "GPU",
+      "uid": "gpu",
+      "refresh": "10s",
+      "time": { "from": "now-30m", "to": "now" },
+      "panels": [
+        { "id": 1, "type": "timeseries", "title": "GPU-belastning (%)",
+          "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+          "fieldConfig": { "defaults": { "unit": "percent", "min": 0, "max": 100 } },
+          "targets": [ { "refId": "A", "expr": "nvidia_gpu_utilization_percent", "legendFormat": "GPU {{gpu}}" } ] },
+        { "id": 2, "type": "timeseries", "title": "VRAM (MiB)",
+          "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+          "fieldConfig": { "defaults": { "unit": "mbytes", "min": 0 } },
+          "targets": [
+            { "refId": "A", "expr": "nvidia_gpu_memory_used_mib", "legendFormat": "använt" },
+            { "refId": "B", "expr": "nvidia_gpu_memory_total_mib", "legendFormat": "totalt" } ] },
+        { "id": 3, "type": "timeseries", "title": "Temperatur (°C)",
+          "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+          "fieldConfig": { "defaults": { "unit": "celsius" } },
+          "targets": [ { "refId": "A", "expr": "nvidia_gpu_temperature_celsius", "legendFormat": "GPU {{gpu}}" } ] },
+        { "id": 4, "type": "timeseries", "title": "Effekt (W)",
+          "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
+          "fieldConfig": { "defaults": { "unit": "watt" } },
+          "targets": [ { "refId": "A", "expr": "nvidia_gpu_power_watts", "legendFormat": "GPU {{gpu}}" } ] }
+      ]
+    }
